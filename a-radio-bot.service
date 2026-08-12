@@ -1,0 +1,40 @@
+[Unit]
+Description=A-Radio Telegram support bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# Користувач, від імені якого працює бот (створити заздалегідь)
+User=aradio
+Group=aradio
+
+# Шлях до клонованого репозиторію
+WorkingDirectory=/opt/a-radio-bot
+
+# Файл змінних середовища (НЕ комітити .env у git!)
+EnvironmentFile=/opt/a-radio-bot/.env
+
+# Запуск через venv
+ExecStart=/opt/a-radio-bot/.venv/bin/python /opt/a-radio-bot/bot.py
+
+# Автоперезапуск
+Restart=on-failure
+RestartSec=5
+StartLimitInterval=200
+StartLimitBurst=5
+
+# Обмеження доступу (мінімальні привілеї)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+# Лог у journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=a-radio-bot
+
+[Install]
+WantedBy=multi-user.target
